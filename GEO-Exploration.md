@@ -37,3 +37,6 @@ Get data using SQL query format:
 ```
 gse <- dbGetQuery(con, "select * from gse")
 ```
+
+# in-class exercise:
+Using bookdown, the notebook was rendered in the corresponding index file.
