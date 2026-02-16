@@ -38,4 +38,5 @@ dds <- estimateSizeFactors(dds)
 norm_counts <- counts(dds, normalized = TRUE)
 ```
 
+## Other
 Additional journal entries from our work leading up to the assignment can be additionally found on the wiki. 
