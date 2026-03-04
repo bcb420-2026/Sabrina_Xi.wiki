@@ -48,3 +48,6 @@ Find this using tools like:
 qlf_output_hits_withgn[, "rank"] <- -log(qlf_output_hits_withgn$PValue, base = 10) * sign(qlf_ouput_hits_withgn$logFC)
 qlf_output_hits_withgn[order(qlf_output_hits_withgn$rank)]
 ```
+
+### Notes
+Rank using the following formula: rank = $`-```log```_{10}(`$p-value)$`* ```sign```(`$log$`_{FC{`$.
