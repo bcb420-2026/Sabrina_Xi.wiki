@@ -55,7 +55,7 @@ Rank using the following formula: rank = $`-\text{log}_{10}(\text{p-value})*\tex
 
 ## Conducting Analysis
 Conducting GSEA analysis can be done using packages, broadly following these steps:
-1. Calculate Enrichment Score (ES).
-2. Calculate the p-value.
- a.
+1. Calculate the Enrichment Score (ES).
+2. Calculate the p-value by estimating the significance. 
+1..
 3. 
