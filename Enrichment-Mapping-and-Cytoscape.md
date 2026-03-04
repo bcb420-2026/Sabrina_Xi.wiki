@@ -1,0 +1,2 @@
+## Introduction
+Enrichment results can be visualized using an Enrichment Map, which comes from Cytoscape. This translates results into a network where nodes are gene sets and the connections between them are the genes that the sets have in common. 
