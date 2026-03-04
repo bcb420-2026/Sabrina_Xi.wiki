@@ -64,4 +64,17 @@ Conducting GSEA analysis can be done using packages, broadly following these ste
 ## Genesets
 Can use genesets from multiple data annotation sources, including MSigDB. Suggested to use Bader Lab genesets, which have GO annotations, human phenotypes, drugbank information, and datasets from pathway databases (including MSigDB, Humancyc, NCI_Nature, Netpath, Panther, Reactome, and Wikipathways).
 
-The Bader Lab geneset can be accessed at: ```http://download.baderlab.org/EM_Genesets/```
+The Bader Lab geneset can be accessed at: ```http://download.baderlab.org/EM_Genesets/``` or through the console:
+```
+filenames = getURL(gs_url)
+tc = textConnection(filenames)
+contents = readLines(tc)
+close(tc)
+
+rx = gregexpr("(?<=a href=\") (.*.GOBP_AllPathways_noPFOCR_no_GO_iea.*.)(.gmt)(?=\">)", contents, perl = TRUE)
+gmt_file = unlist(regmatches(contents, rx))
+
+dest_gmt_file <- file.path(data_dir, gmt_file)
+
+download.file(paste(gs_url, gmt_file, sep=""), destfile = dest_gmt_file)
+```
