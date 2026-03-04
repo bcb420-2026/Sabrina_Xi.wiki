@@ -51,3 +51,11 @@ qlf_output_hits_withgn[order(qlf_output_hits_withgn$rank)]
 
 ### Notes
 Rank using the following formula: rank = $`-\text{log}_{10}(\text{p-value})*\text{sign}(\text{log}_{FC})`$.
+
+
+## Conducting Analysis
+Conducting GSEA analysis can be done using packages, broadly following these steps:
+1. Calculate Enrichment Score (ES).
+2. Calculate the p-value.
+ a.
+3. 
