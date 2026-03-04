@@ -9,7 +9,7 @@ Find this using statistics like:
 * Fisher exact test
 * Hypergeometric test
 
-The Fisher test is an example of a thresholded approach. It takes a null hypothesis (typically that the list is a random sample from the population) and an alternative hypothesis (typically that the genes in X dataset it overrepresented in my list). We can find the p-value comparing the actual distribution against the expected null distribution. We can calculate a P-value using the formula: $$\sum_{x=q}^{m}{\begin{pmatrix}m\crx\end{pmatrix}}$$
+The Fisher test is an example of a thresholded approach. It takes a null hypothesis (typically that the list is a random sample from the population) and an alternative hypothesis (typically that the genes in X dataset it overrepresented in my list). We can find the p-value comparing the actual distribution against the expected null distribution. We can calculate a P-value using the formula: $\sum_{x=q}^{m}{\begin{pmatrix}m\crx\end{pmatrix}}$
 
 
 Find this using tools like:
