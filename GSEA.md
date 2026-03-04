@@ -50,4 +50,4 @@ qlf_output_hits_withgn[order(qlf_output_hits_withgn$rank)]
 ```
 
 ### Notes
-Rank using the following formula: rank = $`-```log```_{10}(`$p-value)$`* ```sign```(`$log$`_{FC{`$.
+Rank using the following formula: rank = $`-`$```log```_{10}(`$p-value)$`*`$```sign```(log$`_{FC})`$.
