@@ -57,5 +57,11 @@ Rank using the following formula: rank = $`-\text{log}_{10}(\text{p-value})*\tex
 Conducting GSEA analysis can be done using packages, broadly following these steps:
 1. Calculate the Enrichment Score (ES).
 2. Calculate the p-value by estimating the significance. 
-1..
-3. 
+    1. Compare observed ES to the set of ES scores associated with the null distribution. 
+3. Calculate FDR.
+    1. Find the normalized Enrichment Score by dividing the observed ES by the average ES of all permutations of the dataset.
+
+## Genesets
+Can use genesets from multiple data annotation sources, including MSigDB. Suggested to use Bader Lab genesets, which have GO annotations, human phenotypes, drugbank information, and datasets from pathway databases (including MSigDB, Humancyc, NCI_Nature, Netpath, Panther, Reactome, and Wikipathways).
+
+The Bader Lab geneset can be accessed at: ```http://download.baderlab.org/EM_Genesets/```
