@@ -37,3 +37,36 @@ I used two files in my analysis:
 * ```Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt```: geneset file from Bader Lab
 * ```ranked_genes.rnk```: list of genes ranked in descending order.
 
+The results were documented within my assignment.
+
+## Notes and Result 
+* **GSEA PreRanked:** GSEA Preranked allows for the user to rank each gene before analysis, which allowed me to do a lot of research into different ranking methods. Ultimately, I decded on a combination of log fold-change and log p-value to keep directionality and adjustments. 
+* **Enrichment Score vs. Normalized Enrichment Score:** Reading through the interpretation guide of results for GSEA allowed me to understand the differences between normalized ES and raw ES, and that NES is the key statistic. 
+
+
+# Visualization With Cytoscape
+I visualized my results from GSEA using Cytoscape, which can be downloaded [here](https://cytoscape.org/) and EnrichmentMap, which can be downloaded [here](https://apps.cytoscape.org/apps/enrichmentmappipelinecollection).
+
+I used four files in my analysis:
+* ```Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_symbol.gmt```: geneset file from Bader Lab
+* ```ranked_genes.rnk```: list of genes ranked in descending order.
+* ```gsea_report_for_na_neg_1773726280009.tsv```: downregulated results from GSEA
+* ```gsea_report_for_na_pos_1773726280009.tsv```: upregulated results from GSEA
+
+I used the following parameters:
+* similarity cut-off: 0.375
+* p-value cutoff: 1.0
+* q-value cutoff: 0.05
+
+I then annotated and clustered the result using default parameters. Labeling was done using WordCloud with the following parameters: 
+* method: most frequent word in cluster with adjacent words
+* column: GS_DESCR
+* minimum word occurence: 1 
+* adjacent word bonus: 8
+* maximum words per label: 3
+
+## Notes and Results
+* **Double check that all app are enabled by clicking into the App Store:** I initially struggled with labelling my clusters as the WordCloud option wasn't working, though I was convinced it had been downloaded. It is important to check that the apps are not only installed but enabled as well. 
+* **There are different layout options:** As I had many different singletons, it was difficult for me to export a high-resolution image containing all of my nodes. However, it is possible to switch different layouts, both for nodes and clusters, that can make visualization easier. 
+* **Node color represents regulation direction:** All of my nodes were red, as they were all upregulated. However, this was due to the lack of significance in my downregulated set, rather than an error. The absence of these also allowed me to draw biological conclusions about tuberculosis mechanisms. 
+
