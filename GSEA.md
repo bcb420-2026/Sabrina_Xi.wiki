@@ -78,3 +78,6 @@ dest_gmt_file <- file.path(data_dir, gmt_file)
 
 download.file(paste(gs_url, gmt_file, sep=""), destfile = dest_gmt_file)
 ```
+
+## Homework: GSEA
+Please see the corresponding file in my main github repository.
