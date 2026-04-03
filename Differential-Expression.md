@@ -27,4 +27,5 @@ v <- limma::voom(dge_f, design, plot = TRUE)
 ```
 
 The treatment effects in the worked example were considered as expression ~ celline + treatment, since different cellines were included. We can analyze the results by visualizing volcano plots and mean-variance trend. I included an example from the worked example here:
-<img width="500" height="20" alt="unnamed-chunk-17-1" src="https://github.com/user-attachments/assets/7d3e76d7-5854-408f-957a-faed3ed05ca7" />
+
+<img width="500" height="200" alt="unnamed-chunk-17-1" src="https://github.com/user-attachments/assets/7d3e76d7-5854-408f-957a-faed3ed05ca7" />
