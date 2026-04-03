@@ -26,6 +26,80 @@ design <- obj$design
 v <- limma::voom(dge_f, design, plot = TRUE)
 ```
 
-The treatment effects in the worked example were considered as expression ~ celline + treatment, since different cellines were included. We can analyze the results by visualizing volcano plots and mean-variance trend. I included an example from the worked example here:
+The treatment effects in the worked example were considered as expression ~ celline + treatment, since different cellines were included. We can analyze the results by visualizing volcano plots and mean-variance trend. 
+```
+volcano_df <- res_20_vs_nt %>%
+  rownames_to_column("ensembl") %>%
+  mutate(sig = adj.P.Val < 0.05)
 
-<img width="500" height="200" alt="unnamed-chunk-17-1" src="https://github.com/user-attachments/assets/7d3e76d7-5854-408f-957a-faed3ed05ca7" />
+ggplot(volcano_df, aes(x = logFC, y = -log10(P.Value), color = sig)) +
+  geom_point(alpha = 0.6) +
+  theme_minimal() +
+  labs(
+    title = "limma-voom: 20CTG vs NT",
+    x = "log2 fold-change",
+    y = "-log10(p-value)"
+  )
+```
+
+From these analyses, we can observe the differentially expressed genes as a visualization, which is useful for display.
+
+
+##  edgeR
+Differential expression analysis can also be conducted using the quasi-likelihood test in edgeR, which is recommended. The steps described in the worked example are:
+1. Create DGEList using raw counts
+2. Estimate dispersions
+3. Fit QL FLM
+4. Perform QL F-tests
+
+This test can also take into account the difference in celline by adding it to the treatment. 
+```
+obj <- readRDS("data/d1_qc_objects.rds")
+dge_f <- obj$dge_f
+meta <- obj$meta
+mappings <- obj$mappings
+
+design <- obj$design
+
+# Contrasts
+contr <- makeContrasts(
+  `3CTG_vs_NT` = treatment3CTG - treatmentNT,
+  `20CTG_vs_NT` = treatment20CTG - treatmentNT,
+  `20CTG_vs_3CTG` = treatment20CTG - treatment3CTG,
+  levels = design
+)
+
+# Estimate dispersion and fit QL model
+edge <- edgeR::estimateDisp(dge_f, design)
+fit <- edgeR::glmQLFit(edge, design)
+```
+
+The results were rather similar to the results from the limma-voom analysis, though there appeared to be more significantly differentially expressed genes. 
+
+
+## DESeq2
+Another method is using the ```DESeq2``` packages to conduct differential expression analysis for RNA-seq count data. We can account for the celline differences in the same manner as in the other tests. 
+
+```
+obj <- readRDS("data/d1_qc_objects.rds")
+dge_f <- obj$dge_f
+meta <- obj$meta
+
+library(DESeq2)
+
+count_mat <- dge_f$counts
+storage.mode(count_mat) <- "integer"
+stopifnot(all(colnames(count_mat) == meta$sample))
+
+dds <- DESeqDataSetFromMatrix(
+  countData = count_mat,
+  colData = as.data.frame(meta),
+  design = ~ cellline + treatment
+)
+
+dds <- DESeq(dds)
+```
+
+
+## Issues 
+I ran into issues when rendering the notebook, so I read through the already rendered notebook and worked through these examples locally. Since exercises were not included in this example, I did not push it to the github repo. 
