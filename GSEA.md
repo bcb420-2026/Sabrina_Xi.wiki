@@ -80,4 +80,5 @@ download.file(paste(gs_url, gmt_file, sep=""), destfile = dest_gmt_file)
 ```
 
 ## Homework: GSEA
-Please see the corresponding file in my main github repository.
+*Edit 04/03/2026: added link the file in the main repo.*
+Please see the corresponding file in my main github repository found [here](https://github.com/bcb420-2026/Sabrina_Xi/blob/main/in_class_exercises/GSEA).
